@@ -20,7 +20,7 @@
 			
 			<div class="Website-title">
 				<h2>Welcome to</h2>
-				<h1>The Portfolio</h1>
+				<h1>Robo-Zone</h1>
 			</div>
 		</header>
 		
@@ -30,9 +30,9 @@
 		<nav>
 	
 			<a href="index.html">Home</a>
-			<a href="#">Wiki</a>
+			<a href="#" class="coming-soon" aria-disabled="true">Wiki</a>
 			<a href="gallery.html">Gallery</a>
-			<a href="#">Shop</a>
+			<a href="#" class="coming-soon" aria-disabled="true">Shop</a>
 			
 		</nav>
 		
@@ -44,8 +44,8 @@
 			<div class="intro">
 
 			<h2>This is online gallery of all artwork I've done in the past, up until now.</h2>
-				<p>Hello there, I'm Jonathan Herrera, and thank you for taking the time to read this. Not sure when I started drawing, but it would probably go all the way back to elementary. 
-					Most people would move on to another thing they love, but for me, I would continue my love for art.
+				<p>Hello there, I'm Jonathan Herrera, and thank you for taking the time to read this. Not sure when I started drawing, but it would probably go all the way back to elementary. 
+					Most people would move on to another thing they love, but for me, I would continue my love for art.
 				</p>
 				<p>I use alot of different supplies to make artwork, but my two most common styles I do is traditional and digital</p>
 
@@ -54,30 +54,62 @@
 		</section>
 	
 	
-	<section class="art-showcase">
-
-	<div class="showcase-slides">
-		<img src="images/artwork/Gasso.png" alt="Artwork 1" class="slide slide-side" id="slide-left">
-		
-		<div class="slide-center-box">
-			<img src="images/artwork/RoboticPsycho.png" alt="Artwork 2" class="slide slide-center" id="slide-center">
-		</div>
-
-		<img src="images/artwork/Snowseason.png" alt="Artwork 3" class="slide slide-side" id="slide-right">
-
-		<button class="arrow arrow-left" id="prev" aria-label="Previous artwork">&#9664;</button>
-		<button class="arrow arrow-right" id="next" aria-label="Next artwork">&#9654;</button>
-	</div>
-
-	<a href="gallery.html" class="showcase-button">Check out more!</a>
-
-</section>
+	
 	
 	
 	
 	<main>
 		
 		
+		<section class="gallery-home">
+			<h2 class="gallery-title">Gallery</h2>
+
+			<div class="gallery-grid">
+
+				<div class="g-box g-characters">
+					<h3>Characters</h3>
+					<div class="g-body carousel">
+						<div class="char">
+							<img class="zoomable" src="images/artwork/PlutinaPortrait.png" alt="Plutina" tabindex="0">
+							<h4>Plutina</h4>
+							<p>Mechanic Robot</p>
+						</div>
+						<div class="char">
+							<img class="zoomable" src="images/artwork/RoclipsePortrait.png" alt="S. Roclipse" tabindex="0">
+							<h4>S. Roclipse</h4>
+							<p>Solar Eclipse Robot</p>
+						</div>
+						<div class="char">
+							<img class="zoomable" src="images/artwork/FreeztronPortrait.png" alt="Freezetron" tabindex="0">
+							<h4>Freezetron</h4>
+							<p>Ice Robot</p>
+						</div>
+					</div>
+					<a href="gallery.html" class="see-more">See more</a>
+				</div>
+
+				<div class="g-box g-traditional">
+					<h3>Traditional</h3>
+					<div class="g-body carousel">
+						<img class="zoomable" src="images/artwork/Board1.jpg" alt="describe the first image" tabindex="0">
+						<img class="zoomable" src="images/artwork/Board2.jpg" alt="describe the second image" tabindex="0">
+						<img class="zoomable" src="images/artwork/Bunch.jpg" alt="describe the third image" tabindex="0">
+					</div>
+					<a href="gallery.html" class="see-more">See more</a>
+				</div>
+
+				<div class="g-box g-digital">
+					<h3>Digital</h3>
+					<div class="g-body carousel">
+						<img class="zoomable" src="images/artwork/ChristmasEve.png" alt="Christmas Eve digital artwork" tabindex="0" style="object-position: 50% 8%">
+						<img class="zoomable" src="images/artwork/foxglove.png" alt="Foxglove digital artwork" tabindex="0" style="object-position: 50% 8%">
+						<img class="zoomable" src="images/artwork/Snowseason.png" alt="describe the third image" tabindex="0">
+					</div>
+					<a href="gallery.html" class="see-more">See more</a>
+				</div>
+
+			</div>
+		</section>
 			
 		
 		<section class="aboutblock">
@@ -85,7 +117,7 @@
 
 			<div class="about">
 
-				<h2>Here are the programs I use for my art</h2>
+				<h2>Art Programs I use</h2>
 
 				<div class="art-program">
 					<div class="program-item">
@@ -127,4 +159,3 @@
 	
 </body>
 </html>
-

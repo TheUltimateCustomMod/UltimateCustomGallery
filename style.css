@@ -74,6 +74,7 @@ body {
 		linear-gradient(to bottom, rgba(18, 18, 18, 0.9) 0%, #121212 100%),
 		url("images/PatternCheck.png");
 	background-attachment: fixed;
+	min-height: 100vh;
 }
 
 
@@ -226,6 +227,7 @@ footer {
 	flex-direction: column;
 	gap: 15px;
 	text-align: center;
+	margin-top: auto;
 }
 
 footer .socials {
@@ -443,6 +445,10 @@ footer p {
 	.gallery-title { font-size: 40px; }
 	.g-box h3 { font-size: 28px; }
 	.g-characters .g-body { min-height: 480px; }
+	.gallery-stack .g-body { aspect-ratio: 4 / 3; }
+	.gallery-stack .g-box:nth-child(3) .g-body { aspect-ratio: 3 / 4; }
+	.gallery-stack .char { align-items: center; padding: 0 0 100px 0; }
+	.gallery-stack .g-body .char img { padding: 20px 20px 190px; }
 }
 
 
@@ -515,62 +521,91 @@ footer p {
 
 /*all of this is for the gallery.html page which has my characters */
 
-.category-buttons {
+.gallery-stack {
 	display: flex;
 	flex-direction: column;
-	gap: 10px;
+	gap: 30px;
 	width: 100%;
-	max-width: 800px;
 }
 
-.category-all {
-	background-color: #58C3B1;
-	color: white;
-	text-decoration: none;
-	text-align: center;
-	padding: 25px;
-	border-radius: 5px;
+.gallery-stack .g-body {
+	flex: none;
+	min-height: 0;
+	aspect-ratio: 16 / 9;
 }
 
-.category-all h2 {
-	font-family: 'Stormfaze';
-	margin: 0;
+.gallery-stack .g-box:nth-child(3) .g-body {
+	aspect-ratio: 4 / 3;
+	background: rgba(0, 0, 0, 0.4);
 }
 
-.category-all p {
-	margin: 5px 0 0;
-	font-size: 14px;
+.gallery-stack .char {
+	position: relative;
+	display: flex;
+	flex-direction: column;
+	justify-content: flex-end;
+	align-items: flex-end;
+	padding: 0 80px 170px 0;
+	box-sizing: border-box;
 }
 
-.section-title {
-	margin-top: 40px;
-	text-align: center;
-}
-
-.character-select {
-	display: grid;
-	grid-template-columns: repeat(2, 1fr);
-	gap: 20px;
+.gallery-stack .g-body .char img {
+	position: absolute;
+	inset: 0;
 	width: 100%;
-	max-width: 800px;
+	height: 100%;
+	box-sizing: border-box;
+	padding: 50px 200px 130px;
+	object-fit: contain;
 }
 
-.character-item {
-	text-align: center;
+.gallery-stack .char h4,
+.gallery-stack .char p {
+	width: 250px;
+	position: relative;
 }
 
-.character-icon {
-	width: 100%;
+.thumb-strip {
+	position: absolute;
+	left: 0;
+	right: 0;
+	bottom: 0;
+	z-index: 5;
+	display: flex;
+	justify-content: center;
+	gap: 8px;
+	padding: 30px 12px 12px;
+	background: linear-gradient(to bottom, rgba(0, 0, 0, 0), rgba(0, 0, 0, 0.6));
+	pointer-events: none;
+}
+
+.thumb {
+	flex: 0 1 64px;
+	min-width: 24px;
 	aspect-ratio: 1 / 1;
+	padding: 0;
+	border: 3px solid transparent;
+	border-radius: 2px;
+	background: #000;
+	overflow: hidden;
+	cursor: pointer;
+	opacity: 0.7;
+	pointer-events: auto;
+}
+.thumb:hover { opacity: 1; }
+.thumb.on {
+	opacity: 1;
+	border-color: #fff;
+}
+
+.g-body .thumb img {
+	position: static;
+	display: block;
+	width: 100%;
+	height: 100%;
 	object-fit: cover;
-	border-radius: 5px;
+	cursor: pointer;
 }
-
-.character-item p {
-	margin-top: 8px;
-	font-size: 14px;
-}
-
 
 
 
@@ -583,10 +618,6 @@ footer p {
 	h1 {
 		font-size: 50px;
 		padding: 25px;
-	}
-
-	.character-select {
-		grid-template-columns: repeat(3, 1fr);
 	}
 
 	footer {
@@ -616,10 +647,6 @@ footer p {
 
 	.reverse {
 		flex-direction: row-reverse;
-	}
-
-	.character-select {
-		grid-template-columns: repeat(5, 1fr);
 	}
 	
 }

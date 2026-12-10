@@ -150,6 +150,7 @@ function makeSlider(box) {
 		return;
 	}
 
+	var showThumbs = box.classList.contains("thumbs");
 	var current = 0;
 	var moving = false;
 	var cleanUp = null;
@@ -169,15 +170,55 @@ function makeSlider(box) {
 		}
 	}
 
-	var dotHolder = document.createElement("div");
-	dotHolder.className = "slide-dots";
-	var dots = [];
-	for (var d = 0; d < total; d++) {
-		var dot = document.createElement("span");
-		dotHolder.appendChild(dot);
-		dots.push(dot);
+	var markers = [];
+
+	if (showThumbs) {
+		var thumbHolder = document.createElement("div");
+		thumbHolder.className = "thumb-strip";
+		for (var t = 0; t < total; t++) {
+			var thumb = makeThumb(t);
+			thumbHolder.appendChild(thumb);
+			markers.push(thumb);
+		}
+		box.appendChild(thumbHolder);
+	} else {
+		var dotHolder = document.createElement("div");
+		dotHolder.className = "slide-dots";
+		for (var d = 0; d < total; d++) {
+			var dot = document.createElement("span");
+			dotHolder.appendChild(dot);
+			markers.push(dot);
+		}
+		box.appendChild(dotHolder);
 	}
-	box.appendChild(dotHolder);
+
+	function makeThumb(index) {
+		var button = document.createElement("button");
+		button.type = "button";
+		button.className = "thumb";
+		button.setAttribute("aria-label", "Show image " + (index + 1));
+
+		var source;
+		if (slides[index].tagName === "IMG") {
+			source = slides[index];
+		} else {
+			source = slides[index].querySelector("img");
+		}
+
+		var small = document.createElement("img");
+		small.src = source.src;
+		small.alt = "";
+		button.appendChild(small);
+
+		button.addEventListener("click", function () {
+			if (index > current) {
+				slideTo(index, 1);
+			} else {
+				slideTo(index, -1);
+			}
+		});
+		return button;
+	}
 
 	function moveStrip(percent, useAnimation) {
 		if (useAnimation) {
@@ -189,13 +230,19 @@ function makeSlider(box) {
 		strip.style.transform = "translateX(" + percent + "%)";
 	}
 
-	function updateDots() {
-		for (var i = 0; i < dots.length; i++) {
+	function updateMarkers() {
+		for (var i = 0; i < markers.length; i++) {
 			if (i === current) {
-				dots[i].classList.add("on");
+				markers[i].classList.add("on");
 			} else {
-				dots[i].classList.remove("on");
+				markers[i].classList.remove("on");
 			}
+		}
+	}
+
+	function arrange(first) {
+		for (var i = 0; i < total; i++) {
+			strip.appendChild(slides[(first + i) % total]);
 		}
 	}
 
@@ -217,23 +264,42 @@ function makeSlider(box) {
 		}
 	});
 
-	function go(direction) {
-		if (moving) {
+	function slideTo(target, direction) {
+		if (moving || target === current) {
 			return;
 		}
 		moving = true;
 
-		current = (current + direction + total) % total;
-		updateDots();
+		var old = current;
+		current = target;
+		updateMarkers();
+
+		var order = [];
+		if (direction === 1) {
+			order.push(old);
+			order.push(target);
+		} else {
+			order.push(target);
+			order.push(old);
+		}
+		for (var i = 0; i < total; i++) {
+			var index = (target + i) % total;
+			if (index !== old && index !== target) {
+				order.push(index);
+			}
+		}
+		for (var n = 0; n < order.length; n++) {
+			strip.appendChild(slides[order[n]]);
+		}
+
+		cleanUp = function () {
+			arrange(target);
+			moveStrip(0, false);
+		};
 
 		if (direction === 1) {
-			cleanUp = function () {
-				strip.appendChild(strip.firstElementChild);
-				moveStrip(0, false);
-			};
 			moveStrip(-100, true);
 		} else {
-			strip.insertBefore(strip.lastElementChild, strip.firstElementChild);
 			moveStrip(-100, false);
 			moveStrip(0, true);
 		}
@@ -244,7 +310,6 @@ function makeSlider(box) {
 	function makeArrow(direction, symbol, label) {
 		var button = document.createElement("button");
 		button.type = "button";
-		button.className = "slide-arrow";
 		if (direction === -1) {
 			button.className = "slide-arrow left";
 		} else {
@@ -253,7 +318,7 @@ function makeSlider(box) {
 		button.innerHTML = symbol;
 		button.setAttribute("aria-label", label);
 		button.addEventListener("click", function () {
-			go(direction);
+			slideTo((current + direction + total) % total, direction);
 		});
 		box.appendChild(button);
 	}
@@ -264,5 +329,5 @@ function makeSlider(box) {
 	}
 
 	moveStrip(0, false);
-	updateDots();
+	updateMarkers();
 }
